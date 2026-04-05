@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Knowledge Brain</title>
+</head>
+<body>
+
+<h2>AI Knowledge Brain</h2>
+
+<input type="text" id="question" placeholder="Ask something..." />
+<button onclick="ask()">Ask</button>
+
+<p id="answer"></p>
+
+<script>
+async function ask() {
+    let q = document.getElementById("question").value;
+
+    let res = await fetch("http://localhost:5000/ask", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ question: q })
+    });
+
+    let data = await res.json();
+
+    document.getElementById("answer").innerText = data.answer;
+}
+</script>
+
+</body>
+</html>

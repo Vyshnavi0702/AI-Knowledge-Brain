@@ -1,0 +1,4 @@
+AI is Artificial Intelligence.
+Java is used for backend.
+DSA helps in problem solving.
+GATE is a competitive exam.
